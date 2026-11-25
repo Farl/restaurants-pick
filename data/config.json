@@ -1,0 +1,35 @@
+{
+ "title": "12/25 聖誕家庭晚餐",
+ "event": {
+  "date": "12/25（五）",
+  "slot": "晚餐 17:30–18:30 入座",
+  "party": "8 人・含長輩與 12 歲",
+  "mallHours": "商場週五營業至 22:00"
+ },
+ "venueQuery": "遠東Garden City 大巨蛋",
+ "priceMax": 2600,
+ "cheapLimit": 1200,
+ "types": [
+  "中式",
+  "日式",
+  "韓式",
+  "西式",
+  "東南亞"
+ ],
+ "excluded": [
+  {
+   "name": "沁園春",
+   "why": "台北大巨蛋店仍在籌備，尚未開幕。"
+  },
+  {
+   "name": "馨苑小料理",
+   "why": "預計明年初才進駐大巨蛋。"
+  },
+  {
+   "name": "島語（B2 吃到飽）",
+   "why": "開放的兩個月訂位 3 分鐘內額滿。"
+  }
+ ],
+ "updated": "2026-11-25",
+ "sources": "Google 地圖商家資訊、inline 訂位頁、工商時報、中時、三立、食尚玩家、Marie Claire、TVBS、Bella、YouTube"
+}

@@ -1,0 +1,74 @@
+/* VOICE: 溫暖、家常、清楚——一家人一起挑餐廳
+   IDEA: 圓桌喜宴的座位卡與菜牌
+   PICTURE: 俯視的八人圓桌，長輩與孩子的座位標出來，旁邊是 6–8 樓樓層牌
+   COLOUR and TYPE: 松綠為底色帶、白紙卡片、朱紅點綴；霞鶩文楷做標題、思源黑體內文
+   LAYOUT: 首屏＝標題＋圓桌圖＋條件；下方卡片清單可篩選、選定後產生通知訊息 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#0f1c17);--card:light-dark(#ffffff,#16271f);--ink:light-dark(#18231e,#eef3ef);
+--mute:light-dark(#56645c,#a9b8af);--line:light-dark(#dfe5df,#2b3f35);
+--pine:light-dark(#1d4a3a,#2c6b54);--pineInk:#f3f7f4;--red:light-dark(#c8332a,#ff7b6e);--gold:light-dark(#b3832a,#e2b866);--chip:light-dark(#eef3ef,#1f362c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"LXGW WenKai TC","Noto Sans TC",serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--pine);color:var(--pineInk)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p{max-width:34em;opacity:.92}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.facts li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.fig{position:relative;aspect-ratio:1.15/1;max-width:560px;width:100%;justify-self:center}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+.ctrl span{color:var(--mute);font-size:14px;margin-right:4px}
+button{font:inherit;cursor:pointer}
+.f{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.f[aria-pressed=true]{background:var(--pine);color:var(--pineInk);border-color:var(--pine)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;position:relative}
+.card.picked{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.top{display:flex;gap:14px;align-items:flex-start}
+.dish{flex:none;width:64px;height:64px}
+.top h3{font-size:24px}
+.sub{color:var(--mute);font-size:14px;margin-top:4px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:3px;font-family:"Noto Sans TC",sans-serif}
+.price{display:flex;align-items:center;gap:10px;font-size:14px}
+.price b{font-size:17px;white-space:nowrap}
+.meter{flex:1;height:8px;border-radius:9px;background:var(--chip);position:relative}
+.meter i{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--gold)}
+dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:6px 10px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fit div{background:var(--chip);border-radius:12px;padding:8px 10px;font-size:14px}
+.fit b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.warn{font-size:14px;color:var(--red)}
+.acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.pick{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--pine);color:var(--pineInk);font-weight:700}
+.card.picked .pick{background:var(--red)}
+.acts a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.tel{white-space:nowrap;font-variant-numeric:tabular-nums}
+.out{background:var(--chip)}
+.out .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;white-space:pre-wrap;font-size:15px;min-height:180px}
+.copy{min-height:44px;margin-top:10px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700}
+.no{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.no li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.no b{margin-right:6px}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+.note{color:var(--mute);font-size:13px}
+footer{font-size:13px;color:var(--mute)}
+footer a{color:inherit}
+@media(max-width:760px){.hero .wrap,.out .wrap{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:box-shadow .2s,border-color .2s}.seat{transition:fill .3s}}
+
+.media{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin:-4px 0 2px}
+.media img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.media button{position:absolute;inset:0;border:0;background:transparent;display:grid;place-items:center;color:#fff}
+.media button span{width:68px;height:48px;border-radius:14px;background:rgba(200,51,42,.92);display:grid;place-items:center;font-size:22px}
+.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vlab{font-size:13px;color:var(--mute);margin-top:-6px}
+details.map summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink)}
+details.map iframe{width:100%;aspect-ratio:4/3;border:0;border-radius:12px}

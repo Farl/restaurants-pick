@@ -1,0 +1,461 @@
+[
+ {
+  "id": "dynasty",
+  "type": "中式",
+  "name": "樂天皇朝 Signature",
+  "floor": "7F",
+  "cui": "京滬粵川・北京烤鴨",
+  "pr": [
+   800,
+   1400
+  ],
+  "src": "",
+  "rec": true,
+  "room": true,
+  "roomTxt": "8 人包廂 ×2、12 人包廂 ×2（剛好 8 人）",
+  "book": "8 位以上或包廂需電話／Email",
+  "tel": "02-2756-0238",
+  "elder": "白菜豆腐老鴨湯、心太軟等軟嫩菜",
+  "kid": "八色小籠包、咕嚕肉、麥片蝦",
+  "dish": "琥珀脆皮烤鴨一鴨三吃（半隻套餐 1,688 起，每日限量需預訂）",
+  "warn": "Google 評論有提到小籠包不夠熱、湯偏鹹",
+  "color": "#c8332a",
+  "video": {
+   "id": "uoHohTOwTL0",
+   "start": 0,
+   "label": "樂天皇朝 Signature 單店開箱"
+  }
+ },
+ {
+  "id": "fuyuan",
+  "type": "中式",
+  "name": "福園台菜",
+  "floor": "8F",
+  "cui": "南部台菜・海鮮宴席",
+  "pr": [
+   800,
+   1800
+  ],
+  "src": "",
+  "rec": true,
+  "room": true,
+  "roomTxt": "6、10/12、14 人獨立包廂＋6 人半包廂（各報導人數略不同）",
+  "book": "超過 6 人僅電話預約",
+  "tel": "02-2763-2666",
+  "elder": "封肉、海鮮羹、紅蟳米糕等辦桌口味",
+  "kid": "烏魚子炒飯、鱔魚炒意麵",
+  "dish": "福園半煎煮 1,680、十人桌菜、窗景可看台北市景",
+  "warn": "用餐限時 90 分鐘；另收 10% 服務費",
+  "color": "#b3832a",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 338,
+   "label": "8 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "mingren",
+  "type": "中式",
+  "name": "漢來名人坊",
+  "floor": "8F",
+  "cui": "米其林級粵菜",
+  "pr": [
+   2000,
+   0
+  ],
+  "src": "同品牌世貿店",
+  "rec": false,
+  "room": true,
+  "roomTxt": "4 人包廂、10 人包廂（風荷／月荷／香荷），皆有低消",
+  "book": "超過 4 人建議電話；9 人以上排包廂",
+  "tel": "02-8773-2111",
+  "elder": "湯品、鮑參翅肚等宴客菜",
+  "kid": "叉燒、脆皮雞、炒飯",
+  "dish": "片皮鴨、叉燒皇、明爐燒鴨需提前預訂",
+  "warn": "價位最高；4 人包廂低消 12,000＋10%",
+  "color": "#7a4a8c",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 338,
+   "label": "8 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "putien",
+  "type": "中式",
+  "name": "莆田 PUTIEN",
+  "floor": "8F",
+  "cui": "福建菜・新加坡米其林一星品牌",
+  "pr": [
+   600,
+   1200
+  ],
+  "src": "",
+  "rec": false,
+  "room": false,
+  "roomTxt": "圓桌座位；包廂未查到資料",
+  "book": "inline 線上或電話",
+  "tel": "02-2768-6728",
+  "elder": "白菜豆腐湯、芋泥、文蛤芙蓉蛋",
+  "kid": "麥片蝦、海鮮滷麵、松鼠魚",
+  "dish": "Google 評分 4.9（620 則），價位親民",
+  "warn": "8 人能否同一桌須電話確認",
+  "color": "#2f7a5c",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 338,
+   "label": "8 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "sunmai",
+  "type": "中式",
+  "name": "三麥茶樓",
+  "floor": "6F",
+  "cui": "台灣茶料理",
+  "pr": [
+   400,
+   600
+  ],
+  "src": "",
+  "rec": false,
+  "room": false,
+  "roomTxt": "120 席、臨窗可看 101；包廂未查到資料",
+  "book": "線上部分開放，8 人請電話",
+  "tel": "02-7701-7788",
+  "elder": "茶燉封肉、輕養生小燉湯",
+  "kid": "鐵觀音牛肉麵、茶湯釜飯",
+  "dish": "最省荷包；台灣茶飲選擇多",
+  "warn": "Google 評論提到座位擠、出餐慢",
+  "color": "#4f8a3a",
+  "video": {
+   "id": "wlEVyARjvAA",
+   "start": 0,
+   "label": "全館餐廳導覽（非單店開箱）"
+  }
+ },
+ {
+  "id": "page",
+  "type": "西式",
+  "name": "頁小館",
+  "floor": "8F",
+  "cui": "台味創意・西式分享餐",
+  "pr": [
+   800,
+   1600
+  ],
+  "src": "同品牌大直店",
+  "rec": false,
+  "room": true,
+  "roomTxt": "有私人包廂、兒童高腳椅（Google 商家資訊）",
+  "book": "inline／OpenTable，8 人建議電話",
+  "tel": "02-2766-0866",
+  "elder": "海鮮鍋可多人共享",
+  "kid": "全隻烤雞，最有聖誕感",
+  "dish": "適合想吃西式聖誕大餐又要分享菜的家庭",
+  "warn": "大巨蛋店評論數少（43 則），口碑仍在累積",
+  "color": "#3c5f8f",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 338,
+   "label": "8 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "acut",
+  "type": "西式",
+  "name": "The Grill by A CUT",
+  "floor": "8F",
+  "cui": "直火炭烤牛排",
+  "pr": [
+   2000,
+   0
+  ],
+  "src": "",
+  "rec": false,
+  "room": false,
+  "roomTxt": "包廂未查到資料",
+  "book": "TableCheck 線上或電話",
+  "tel": "02-2742-1999",
+  "elder": "海鮮、羊排；牛排可選熟度",
+  "kid": "漢堡、牛排、甜點",
+  "dish": "米其林一星 A CUT 新品牌，聖誕節氣氛最濃",
+  "warn": "每人 2,000 以上；長輩若不吃牛選擇較少",
+  "color": "#5a3a2a",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 338,
+   "label": "8 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "salt",
+  "type": "西式",
+  "name": "SALT & STONE",
+  "floor": "7F",
+  "cui": "新美式・加州料理",
+  "pr": [
+   600,
+   800
+  ],
+  "src": "",
+  "rec": true,
+  "room": true,
+  "roomTxt": "有私人包廂、兒童高腳椅；窗邊座位看得到 101",
+  "book": "inline 線上；8 人建議電話",
+  "tel": "02-2762-0688",
+  "elder": "香料烤半雞、鮮蝦燉飯",
+  "kid": "披薩、墨魚吉他麵、胡桃派",
+  "dish": "Google 4.8（754 則），西式聖誕氣氛＋價位親民",
+  "warn": "包廂低消與 8 人座位須電話確認",
+  "color": "#3f6f8f",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 840,
+   "label": "7 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "uccello",
+  "type": "西式",
+  "name": "隨意鳥地方",
+  "floor": "7F",
+  "cui": "義式料理（1988 天母老牌）",
+  "pr": [
+   600,
+   1600
+  ],
+  "src": "",
+  "rec": false,
+  "room": true,
+  "roomTxt": "有私人包廂（Google 商家資訊）",
+  "book": "需預訂・電話",
+  "tel": "02-2764-6868",
+  "elder": "奶油濃湯、燉飯類",
+  "kid": "海鮮義大利麵、義式冰淇淋",
+  "dish": "評論提到適合家人朋友聚會",
+  "warn": "有評論提到龍蝦麵偏柴、麵偏硬",
+  "color": "#8a5a2b",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 840,
+   "label": "7 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "ganko",
+  "type": "日式",
+  "name": "莞固和食 京都二条苑",
+  "floor": "7F",
+  "cui": "京都關西和食・御膳",
+  "pr": [
+   0,
+   0
+  ],
+  "src": "",
+  "rec": false,
+  "room": false,
+  "roomTxt": "大巨蛋店包廂未查到資料（品牌大直店有包廂）",
+  "book": "inline 或電話",
+  "tel": "02-2767-0688",
+  "elder": "柔御膳、刺身御膳",
+  "kid": "特選手卷御膳（大巨蛋店限定）",
+  "dish": "一人一套御膳，不用煩惱分菜",
+  "warn": "大巨蛋店價位未查到；採個人套餐、不是共享合菜",
+  "color": "#6b4f7a",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 840,
+   "label": "7 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "kikukawa",
+  "type": "日式",
+  "name": "うなぎ四代目菊川",
+  "floor": "8F",
+  "cui": "日本百年鰻魚專門店",
+  "pr": [
+   960,
+   2200
+  ],
+  "src": "菜單價（鰻丼套餐～鰻魚會席）",
+  "rec": false,
+  "room": false,
+  "roomTxt": "包廂未查到資料",
+  "book": "電話",
+  "tel": "02-8768-1191",
+  "elder": "鰻魚會席 8 品（1,800／2,200）、鰻魚玉子燒",
+  "kid": "鰻魚蓋飯、鰻丼套餐",
+  "dish": "會席從前菜到甜點一次上完，適合慶祝",
+  "warn": "整間以鰻魚為主，不吃鰻魚的人選擇少",
+  "color": "#a0522d",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 338,
+   "label": "8 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "ippiki",
+  "type": "日式",
+  "name": "IPPIKI 熟成魚鍋物",
+  "floor": "7F",
+  "cui": "日式頂級魚鍋",
+  "pr": [
+   2000,
+   0
+  ],
+  "src": "",
+  "rec": false,
+  "room": true,
+  "roomTxt": "有私人包廂（Google 商家資訊）",
+  "book": "需預訂・inline／電話",
+  "tel": "02-2761-3013",
+  "elder": "熟成魚鍋、最後煮粥",
+  "kid": "唐揚龍膽石斑、釜飯",
+  "dish": "冬天吃鍋，湯頭清爽，長輩好入口",
+  "warn": "每人 2,000 以上；評論數僅 53 則",
+  "color": "#2f5f6f",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 840,
+   "label": "7 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "dodoli",
+  "type": "韓式",
+  "name": "豆豆里 DODOLI",
+  "floor": "7F",
+  "cui": "韓式家常・豆腐鍋",
+  "pr": [
+   400,
+   600
+  ],
+  "src": "",
+  "rec": false,
+  "room": false,
+  "roomTxt": "包廂未查到資料",
+  "book": "電話",
+  "tel": "02-2766-0169",
+  "elder": "牛肉豆腐鍋（評論說不酸）",
+  "kid": "起司辣炒年糕、海鮮煎餅、烤牛小排",
+  "dish": "Google 4.4（317 則），菜色多、適合多人分享",
+  "warn": "8 人能否同桌須電話確認",
+  "color": "#b0452f",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 840,
+   "label": "7 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "ssam",
+  "type": "韓式",
+  "name": "SSAM 韓式燒肉",
+  "floor": "7F",
+  "cui": "韓式燒肉專門店",
+  "pr": [
+   1000,
+   1200
+  ],
+  "src": "",
+  "rec": false,
+  "room": false,
+  "roomTxt": "包廂未查到；有兒童高腳椅",
+  "book": "不開放線上，僅電話",
+  "tel": "02-2756-5258",
+  "elder": "拼盤附的鍋物",
+  "kid": "自選部位烤肉拼盤",
+  "dish": "小孩通常最愛燒肉；每桌低消一份拼盤",
+  "warn": "8 人可能拆兩爐，邊烤邊吃對長輩較忙",
+  "color": "#7a2e2e",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 840,
+   "label": "7 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "viet",
+  "type": "東南亞",
+  "name": "越舍 MAISON VIET",
+  "floor": "7F",
+  "cui": "當代越南料理",
+  "pr": [
+   600,
+   800
+  ],
+  "src": "",
+  "rec": false,
+  "room": false,
+  "roomTxt": "包廂未查到資料",
+  "book": "inline 或電話",
+  "tel": "02-2765-1689",
+  "elder": "清燉雞肉河粉（評論說不膩）",
+  "kid": "炸雞翅、鮭魚生菜捲、香蕉煎餅",
+  "dish": "Google 4.3（653 則），口味清爽",
+  "warn": "8 人座位須電話確認",
+  "color": "#5f8a3a",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 840,
+   "label": "7 樓實景散步（試營運首日，非單店開箱）"
+  }
+ },
+ {
+  "id": "chatter",
+  "type": "東南亞",
+  "name": "Chatterbox Café",
+  "floor": "7F",
+  "cui": "新加坡文華雞飯",
+  "pr": [
+   600,
+   800
+  ],
+  "src": "",
+  "rec": false,
+  "room": false,
+  "roomTxt": "包廂未查到資料",
+  "book": "8 人以上僅電話",
+  "tel": "02-2760-5989",
+  "elder": "肉骨茶（排骨軟嫩）",
+  "kid": "海南雞飯、香蘭巴斯克蛋糕",
+  "dish": "新加坡文華酒店 1971 年起的雞飯名店",
+  "warn": "Google 3.9；用餐限時 90 分鐘",
+  "color": "#c79a2b",
+  "video": {
+   "id": "0lgu_VyvhAQ",
+   "start": 0,
+   "label": "8 間開箱（含 Chatterbox 海南雞飯）"
+  }
+ },
+ {
+  "id": "apinara",
+  "type": "東南亞",
+  "name": "APINARA",
+  "floor": "8F",
+  "cui": "泰國四境料理",
+  "pr": [
+   600,
+   1200
+  ],
+  "src": "",
+  "rec": false,
+  "room": false,
+  "roomTxt": "包廂未查到；有兒童高腳椅",
+  "book": "需預訂・電話",
+  "tel": "02-2760-6099",
+  "elder": "泰式糖醋魚",
+  "kid": "香茅炸蝦球、泰式冰茶",
+  "dish": "NARA Thai 團隊新品牌",
+  "warn": "評論提到冷氣直吹座位；泰菜多辣，點菜要挑",
+  "color": "#d0702a",
+  "video": {
+   "id": "A7ldkQmYQDY",
+   "start": 338,
+   "label": "8 樓實景散步（試營運首日，非單店開箱）"
+  }
+ }
+]

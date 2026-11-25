@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12/25 聖誕家庭晚餐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>12/25 聖誕晚餐，<br>八個人坐哪一桌？</h1>
+   <p id="intro"></p>
+   <ul class="facts" id="facts"></ul>
+  </div>
+  <div class="fig" aria-label="八人圓桌座位示意">
+   <svg viewBox="0 0 560 488" role="img">
+    <defs>
+     <radialGradient id="tb" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#e9e1cf"/></radialGradient>
+     <radialGradient id="lz" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#d6463b"/><stop offset="1" stop-color="#9e241d"/></radialGradient>
+    </defs>
+    <ellipse cx="280" cy="262" rx="210" ry="196" fill="#0b2a20" opacity=".35"/>
+    <g id="seats"></g>
+    <circle cx="280" cy="244" r="150" fill="url(#tb)" stroke="#c9b98f" stroke-width="3"/>
+    <circle cx="280" cy="244" r="70" fill="url(#lz)" stroke="#7d1a14" stroke-width="2"/>
+    <circle cx="280" cy="244" r="70" fill="none" stroke="#f3c97a" stroke-width="2" stroke-dasharray="3 7"/>
+    <text x="280" y="236" text-anchor="middle" font-family="LXGW WenKai TC,serif" font-size="22" fill="#fff5df">聖誕</text>
+    <text x="280" y="264" text-anchor="middle" font-family="LXGW WenKai TC,serif" font-size="22" fill="#fff5df">團圓</text>
+    <g id="bowls"></g>
+   </svg>
+  </div>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap">
+  <div class="ctrl" role="group" aria-label="篩選" id="ctrl"></div>
+  <div class="grid" id="list"></div>
+  <p class="note">價位＝Google 地圖「每人消費金額」使用者回報區間，未含 10% 服務費；另有標註者依標註來源。影片為 YouTube 嵌入，標「非單店開箱」者是樓層散步實景。8 人訂位多數須電話，以餐廳回覆為準。</p>
+ </div>
+</main>
+<section class="band out">
+ <div class="wrap">
+  <div>
+   <h2>傳給家人的訊息</h2>
+   <div class="msg" id="msg" aria-live="polite"></div>
+   <button class="copy" id="copy">複製訊息</button>
+  </div>
+  <div>
+   <h2>這次先排除</h2>
+   <ul class="no" id="excluded"></ul>
+   <h2 style="margin-top:28px">打電話時要講</h2>
+   <div class="msg" id="script" style="min-height:0"></div>
+  </div>
+ </div>
+</section>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
