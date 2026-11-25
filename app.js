@@ -11,7 +11,8 @@ const links=(r,cfg)=>[
  ["YouTube 開箱",`https://www.youtube.com/results?search_query=${encodeURIComponent(r.name+" 大巨蛋")}`],
  ["IG",`https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(r.name+" 大巨蛋")}`]];
 const dishSvg=c=>`<svg class="dish" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="40" rx="27" ry="12" fill="#000" opacity=".12"/><ellipse cx="32" cy="34" rx="28" ry="15" fill="#fff" stroke="#d9d2c2" stroke-width="2"/><ellipse cx="32" cy="33" rx="18" ry="9" fill="${c}"/><ellipse cx="27" cy="30" rx="6" ry="2.4" fill="#fff" opacity=".45"/></svg>`;
-const videoHtml=v=>`<div class="media"><img loading="lazy" onerror="this.remove()" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt=""><button data-v="${esc(v.id)}" data-s="${v.start|0}" aria-label="播放影片：${esc(v.label)}"><span>▶</span></button></div><div class="vlab">影片：${esc(v.label)}</div>`;
+const imgSrc=(u,cfg)=>new URL(u).hostname===cfg.imgix.host?u+cfg.imgix.params:u;
+const photoHtml=(r,cfg)=>r.photos?`<div class="gallery">${r.photos.urls.map((u,i)=>`<a class="media" href="${esc(r.photos.page)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(imgSrc(u,cfg))}" alt="${esc(r.name)} 照片 ${i+1}"></a>`).join("")}</div><div class="vlab">${r.photos.urls.length>1?`${r.photos.urls.length} 張，左右滑動・`:""}照片：${esc(r.photos.credit)}</div>`:`<a class="media none" href="https://www.google.com/maps/search/?api=1&query=${q(r,cfg)}" target="_blank" rel="noopener"><span>未找到店家提供的照片・點此看 Google 地圖相片</span></a>`;
 const mapHtml=(r,cfg)=>`<details class="map"><summary>展開 Google 地圖（點進去看實景相片）</summary><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${esc(r.name)} 地圖" data-src="https://maps.google.com/maps?q=${q(r,cfg)}&output=embed"></iframe></details>`;
 
 async function main(){
@@ -30,7 +31,7 @@ async function main(){
    const a=r.pr[0]/MAXP*100,b=r.pr[0]?(r.pr[1]||MAXP)/MAXP*100:a;
    return `<article class="card${pick===r.id?" picked":""}">
     <div class="top">${dishSvg(r.color)}<div><h3>${esc(r.name)}${r.rec?'<span class="tag">推薦</span>':""}</h3><div class="sub">${esc(r.floor)}・${esc(r.type)}・${esc(r.cui)}</div></div></div>
-    ${videoHtml(r.video)}
+    ${photoHtml(r,cfg)}
     <div class="price"><b>${priceTxt(r)}</b><span class="meter"><i style="left:${a}%;width:${b-a}%"></i></span></div>
     ${r.src?`<div class="note">價位依據：${esc(r.src)}</div>`:""}
     <dl><dt>座位</dt><dd>${esc(r.roomTxt)}</dd><dt>訂位</dt><dd>${esc(r.book)}・<span class="tel">${esc(r.tel)}</span></dd><dt>亮點</dt><dd>${esc(r.dish)}</dd></dl>
@@ -41,7 +42,7 @@ async function main(){
     ${links(r,cfg).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>
    </article>`}).join("")||"<p>沒有符合條件的餐廳。</p>";
   const r=R.find(x=>x.id===pick);
-  $("#msg").textContent=r?`12/25（五）聖誕晚餐訂這間好嗎？\n📍 ${r.name}（遠東 Garden City 大巨蛋 ${r.floor}）\n🍽 ${r.cui}\n💰 ${r.pr[0]?"每人約 "+priceTxt(r)+"＋10% 服務費":"價位待電話確認"}\n🪑 ${r.roomTxt}\n👴 長輩：${r.elder}\n🧒 小孩：${r.kid}\n🎬 實景：https://youtu.be/${r.video.id}${r.video.start?"?t="+r.video.start:""}\n大家 OK 我就打電話訂 ${r.tel}`:"先在上方選一間餐廳。";
+  $("#msg").textContent=r?`12/25（五）聖誕晚餐訂這間好嗎？\n📍 ${r.name}（遠東 Garden City 大巨蛋 ${r.floor}）\n🍽 ${r.cui}\n💰 ${r.pr[0]?"每人約 "+priceTxt(r)+"＋10% 服務費":"價位待電話確認"}\n🪑 ${r.roomTxt}\n👴 長輩：${r.elder}\n🧒 小孩：${r.kid}\n大家 OK 我就打電話訂 ${r.tel}`:"先在上方選一間餐廳。";
   const ask={dynasty:"想預訂琥珀脆皮烤鴨（全隻／半隻）",mingren:"想預訂片皮鴨或叉燒"}[r?.id]||"聖誕節當天有沒有特別菜單或用餐限時？";
   $("#script").textContent=r?`您好，想訂 12/25（週五）晚餐 18:00，8 位（含 1 位 12 歲孩子、長輩）。\n・有沒有 8 人包廂或圓桌？包廂低消多少？\n・需不需要訂金？取消規定？\n・${ask}\n・長輩行動需不需要靠近電梯的位置？\n→ ${r.name} ${r.tel}`:"選定餐廳後會顯示。";
   drawSeats(r);
@@ -58,8 +59,6 @@ async function main(){
  }
  $("#ctrl").addEventListener("click",e=>{const k=e.target.closest(".f");if(!k)return;filt=k.dataset.k;document.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===k));render();});
  $("#list").addEventListener("click",e=>{
-  const v=e.target.closest(".media button");
-  if(v){v.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.dataset.v)}?autoplay=1&start=${v.dataset.s|0}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="影片"></iframe>`;return;}
   const p=e.target.closest(".pick");if(!p)return;
   pick=pick===p.dataset.id?null:p.dataset.id;store.set(pick);render();
   if(pick)$("#msg").scrollIntoView({behavior:"smooth",block:"center"});

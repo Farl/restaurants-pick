@@ -31,5 +31,9 @@
   }
  ],
  "updated": "2026-11-25",
- "sources": "Google 地圖商家資訊、inline 訂位頁、工商時報、中時、三立、食尚玩家、Marie Claire、TVBS、Bella、YouTube"
+ "sources": "Google 地圖商家資訊、inline 訂位頁、工商時報、中時、三立、食尚玩家、Marie Claire、TVBS、Bella、YouTube",
+ "imgix": {
+  "host": "inline.imgix.net",
+  "params": "?w=900&h=506&fit=crop&auto=format"
+ }
 }
