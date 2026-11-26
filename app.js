@@ -19,18 +19,18 @@ async function main(){
  const [cfg,R]=await Promise.all(["data/config.json","data/restaurants.json"].map(u=>fetch(u).then(x=>x.json())));
  const MAXP=cfg.priceMax;
  let filt="all",pick=store.get();
- $("#intro").textContent=`遠東 Garden City（大巨蛋商場）6–8 樓，${cfg.types.join("、")}共 ${R.length} 間適合長輩與 12 歲孩子的餐廳。每間附實景影片與地圖；點「選這間」，最下方會產生可直接傳給家人的訊息。`;
+ $("#intro").textContent=`遠東 Garden City（大巨蛋商場）B 區商場棟與 1 樓外圍 D 區，${cfg.types.join("、")}共 ${R.length} 間適合長輩與 12 歲孩子的餐廳。每間附實景影片與地圖；點「選這間」，最下方會產生可直接傳給家人的訊息。`;
  $("#facts").innerHTML=Object.values(cfg.event).map(t=>`<li>${esc(t)}</li>`).join("");
- const F=[["all","全部"],...cfg.types.map(t=>[t,t==="中式"?"中式・台菜":t]),["room","有包廂"],["cheap",`每人 ${fmt(cfg.cheapLimit)} 以內`]];
+ const F=[["all","全部"],...Object.entries(cfg.zones).map(([k,v])=>["zone:"+k,v]),...cfg.types.map(t=>[t,t==="中式"?"中式・台菜":t]),["room","有包廂"],["cheap",`每人 ${fmt(cfg.cheapLimit)} 以內`]];
  $("#ctrl").innerHTML='<span>篩選</span>'+F.map(([k,l])=>`<button class="f" data-k="${esc(k)}" aria-pressed="${k==="all"}">${esc(l)}</button>`).join("");
  $("#excluded").innerHTML=cfg.excluded.map(x=>`<li><b>${esc(x.name)}</b>${esc(x.why)}</li>`).join("");
  $("#foot").textContent=`資料整理於 ${cfg.updated}：${cfg.sources}。`;
- const match=r=>filt==="all"||(filt==="room"&&r.room)||r.type===filt||(filt==="cheap"&&r.pr[1]&&r.pr[1]<=cfg.cheapLimit);
+ const match=r=>filt==="all"||filt==="zone:"+r.zone||(filt==="room"&&r.room)||r.type===filt||(filt==="cheap"&&r.pr[1]&&r.pr[1]<=cfg.cheapLimit);
  function render(){
   $("#list").innerHTML=R.filter(match).sort((x,y)=>y.rec-x.rec).map(r=>{
    const a=r.pr[0]/MAXP*100,b=r.pr[0]?(r.pr[1]||MAXP)/MAXP*100:a;
    return `<article class="card${pick===r.id?" picked":""}">
-    <div class="top">${dishSvg(r.color)}<div><h3>${esc(r.name)}${r.rec?'<span class="tag">推薦</span>':""}</h3><div class="sub">${esc(r.floor)}・${esc(r.type)}・${esc(r.cui)}</div></div></div>
+    <div class="top">${dishSvg(r.color)}<div><h3>${esc(r.name)}${r.rec?'<span class="tag">推薦</span>':""}</h3><div class="sub">${esc(cfg.zones[r.zone])} ${esc(r.floor)}・${esc(r.type)}・${esc(r.cui)}</div></div></div>
     ${photoHtml(r,cfg)}
     <div class="price"><b>${priceTxt(r)}</b><span class="meter"><i style="left:${a}%;width:${b-a}%"></i></span></div>
     ${r.src?`<div class="note">價位依據：${esc(r.src)}</div>`:""}
@@ -42,7 +42,7 @@ async function main(){
     ${links(r,cfg).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>
    </article>`}).join("")||"<p>沒有符合條件的餐廳。</p>";
   const r=R.find(x=>x.id===pick);
-  $("#msg").textContent=r?`12/25（五）聖誕晚餐訂這間好嗎？\n📍 ${r.name}（遠東 Garden City 大巨蛋 ${r.floor}）\n🍽 ${r.cui}\n💰 ${r.pr[0]?"每人約 "+priceTxt(r)+"＋10% 服務費":"價位待電話確認"}\n🪑 ${r.roomTxt}\n👴 長輩：${r.elder}\n🧒 小孩：${r.kid}\n大家 OK 我就打電話訂 ${r.tel}`:"先在上方選一間餐廳。";
+  $("#msg").textContent=r?`12/25（五）聖誕晚餐訂這間好嗎？\n📍 ${r.name}（遠東 Garden City ${cfg.zones[r.zone]} ${r.floor}）\n🍽 ${r.cui}\n💰 ${r.pr[0]?"每人約 "+priceTxt(r)+"＋10% 服務費":"價位待電話確認"}\n🪑 ${r.roomTxt}\n👴 長輩：${r.elder}\n🧒 小孩：${r.kid}\n大家 OK 我就打電話訂 ${r.tel}`:"先在上方選一間餐廳。";
   const ask={dynasty:"想預訂琥珀脆皮烤鴨（全隻／半隻）",mingren:"想預訂片皮鴨或叉燒"}[r?.id]||"聖誕節當天有沒有特別菜單或用餐限時？";
   $("#script").textContent=r?`您好，想訂 12/25（週五）晚餐 18:00，8 位（含 1 位 12 歲孩子、長輩）。\n・有沒有 8 人包廂或圓桌？包廂低消多少？\n・需不需要訂金？取消規定？\n・${ask}\n・長輩行動需不需要靠近電梯的位置？\n→ ${r.name} ${r.tel}`:"選定餐廳後會顯示。";
   drawSeats(r);
